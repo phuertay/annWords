@@ -116,10 +116,12 @@
                 clipboardInput.select();
                 document.execCommand("copy");
                 clipboardInput.value = "";
-                if (window.location.hostname !== "halplatt.github.io") {
-                    openInNewTab(text);
-                } else {
+                if (window.location.hostname === "halplatt.github.io") {
                     openInNewTabGithub(text);
+                } else if (/\.github\.io$/i.test(window.location.hostname)) {
+                    openInNewTabOriginalGithub(text);
+                } else {
+                    openInNewTab(text);
                 }
                 
             }
@@ -135,6 +137,12 @@
                 url = '/GreggDictionary/GreggDictionary'+public_domain_only+'.html?x=' + text + '&gsd=' + globalGsd;
                 var newTab = window.open(url, 'GreggDictionary');
                 newTab.focus();        
+            }
+            // Forks and other github.io hosts do not include the parent dictionary site.
+            function openInNewTabOriginalGithub(text) {
+                url = 'https://halplatt.github.io/GreggDictionary/GreggDictionary'+public_domain_only+'.html?x=' + text + '&gsd=' + globalGsd;
+                var newTab = window.open(url, 'GreggDictionary');
+                newTab.focus();
             }
     </script>
     <p id="version"></p>
