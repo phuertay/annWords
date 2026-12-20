@@ -295,16 +295,22 @@ img:not(:first-child) {
 }
     </style>
     <script>
-window.onload = function() {
+function bind_translator_controls() {
     document.getElementById('submitBtn').addEventListener('click', function() {
         processInput()
     });
-    document.getElementById('inputText').addEventListener('keydown', function(event) {
-        if (event.ctrlKey && event.key === 'Enter') {
+    document.addEventListener('keydown', function(event) {
+        var is_enter = event.key === 'Enter' || event.code === 'Enter';
+        if ((event.ctrlKey || event.metaKey) && is_enter) {
             event.preventDefault();
             processInput();
         }
     });
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind_translator_controls);
+} else {
+    bind_translator_controls();
 }
 const allowedSuffixes = [  //try them, first success wins
     "s", "es", "'s", "y", "ly", "graphy", "ingly" , "d", "ed", "ing",  "er", "est", "ful", "less",
